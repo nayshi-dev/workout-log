@@ -307,8 +307,8 @@ textarea.input{resize:vertical;min-height:70px}
 }
 @media (max-width: 760px){
   /* Native-app feel: no whole-page scroll, only inner content scrolls */
-  html,body{overflow:hidden;overscroll-behavior:none;height:100%}
-  #app{flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
+  html,body{overflow:hidden;overscroll-behavior:none;height:100vh;height:100dvh}
+  #app{flex-direction:column;height:100vh;height:100dvh;min-height:0;overflow:hidden}
   .sidebar{width:100%;height:auto;position:fixed;bottom:0;top:auto;left:0;right:0;flex-direction:row;padding:8px 8px calc(8px + var(--safe-bottom)) 8px;border-right:none;border-top:1px solid var(--line);z-index:50}
   .brand,.sidebar-foot{display:none}
   .nav{flex-direction:row;justify-content:space-around;gap:2px}
