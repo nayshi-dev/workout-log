@@ -1,5 +1,5 @@
 ﻿/* Simple offline-first service worker for Workout Log (GitHub Pages friendly) */
-const VERSION = 'v1.2.6';
+const VERSION = 'v1.2.7';
 const CACHE_NAME = 'workout-log-' + VERSION;
 const APP_SHELL = [
   './',
