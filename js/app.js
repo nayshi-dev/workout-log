@@ -53,16 +53,22 @@ function defaultSets() {
 
 function formatTarget(set, unit) {
   const parts = [];
-  if (set.repsMin != null || set.repsMax != null) {
-    if (set.repsMin != null && set.repsMax != null) parts.push(`${set.repsMin}-${set.repsMax} reps`);
-    else if (set.repsMin != null) parts.push(`${set.repsMin}+ reps`);
-    else parts.push(`≤${set.repsMax} reps`);
-  }
+  const repTarget = formatRepTarget(set);
+  if (repTarget) parts.push(`${repTarget} reps`);
   if (set.targetWeight != null && set.targetWeight !== '') {
     const disp = toDisplayWeight(set.targetWeight);
     if (disp !== '') parts.push(`${disp} ${unit}`);
   }
   return parts.join(' · ');
+}
+
+function formatRepTarget(set) {
+  if (set.repsMin != null || set.repsMax != null) {
+    if (set.repsMin != null && set.repsMax != null) return `${set.repsMin}-${set.repsMax}`;
+    if (set.repsMin != null) return `${set.repsMin}+`;
+    return `≤${set.repsMax}`;
+  }
+  return '';
 }
 
 async function refreshActiveBadge() {
@@ -379,7 +385,18 @@ function renderBuilderBody() {
     const field = e.target.dataset.field;
     const v = e.target.value;
     if (field === 'targetWeight') builderState.exercises[ex].sets[si].targetWeight = v === '' ? null : toKg(v);
-    else builderState.exercises[ex].sets[si][field] = v === '' ? null : Number(v);
+    else {
+      const value = v === '' ? null : Number(v);
+      const exercise = builderState.exercises[ex];
+      exercise.sets[si][field] = value;
+      if (si === 0 && (field === 'repsMin' || field === 'repsMax')) {
+        exercise.sets.slice(1).forEach((set, index) => {
+          set[field] = value;
+          const peer = qs(`[data-field="${field}"][data-ex="${ex}"][data-set="${index + 1}"]`);
+          if (peer) peer.value = v;
+        });
+      }
+    }
   }));
   qsa('[data-remove-ex]').forEach(btn => btn.addEventListener('click', () => {
     builderState.exercises.splice(Number(btn.dataset.removeEx), 1);
@@ -503,7 +520,7 @@ function renderSessionBody() {
                 <td class="set-num">${sIdx+1}</td>
                 <td class="hide-mobile small muted">${esc(target || '-')}</td>
                 <td><input class="set-input" type="number" min="0" step="0.5" inputmode="decimal" value="${esc(set.weight ?? '')}" data-s-field="weight" data-ex="${exIdx}" data-set="${sIdx}" placeholder="${esc(unit)}"></td>
-                <td><input class="set-input" type="number" min="0" inputmode="numeric" value="${esc(set.reps ?? '')}" data-s-field="reps" data-ex="${exIdx}" data-set="${sIdx}" placeholder="0"></td>
+                <td><input class="set-input" type="number" min="0" inputmode="numeric" value="${esc(set.reps ?? '')}" data-s-field="reps" data-ex="${exIdx}" data-set="${sIdx}" placeholder="${esc(formatRepTarget(set) || '0')}"></td>
                 <td class="col-check">
                   <button class="check-btn ${done ? 'done' : ''}" data-check="${exIdx}:${sIdx}" aria-label="${esc(t('session.done'))}" aria-pressed="${done ? 'true':'false'}">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
