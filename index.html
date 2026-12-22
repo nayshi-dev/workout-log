@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Workout Log</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <link rel="preconnect" href="https://raw.githubusercontent.com" />
+  <script>try{var th=localStorage.getItem('workout-log-theme');if(th==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7v10M17 7v10M4 9h3v6H4zM17 9h3v6h-3zM7 12h10"/></svg>
+        </div>
+        <span class="brand-name" id="brandName">Workout Log</span>
+      </div>
+      <nav class="nav" id="mainNav">
+        <a href="#/workouts" class="nav-item" data-route="workouts">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5h6M9 12h6M9 19h6M5 5h.01M5 12h.01M5 19h.01"/></svg></span>
+          <span class="nav-label" data-i18n="nav.workouts">Workouts</span>
+        </a>
+        <a href="#/session" class="nav-item" data-route="session">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+          <span class="nav-label" data-i18n="nav.log">Log</span>
+          <span class="nav-badge" id="activeBadge" hidden>●</span>
+        </a>
+        <a href="#/exercises" class="nav-item" data-route="exercises">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 8l-2 4 2 4M17 8l2 4-2 4M9 8l-1 8M15 8l1 8M9 12h6"/></svg></span>
+          <span class="nav-label" data-i18n="nav.exercises">Exercises</span>
+        </a>
+        <a href="#/profile" class="nav-item" data-route="profile">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/><circle cx="12" cy="8" r="3.5"/></svg></span>
+          <span class="nav-label" data-i18n="nav.profile">Profile</span>
+        </a>
+        <a href="#/settings" class="nav-item" data-route="settings">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19 12a7 7 0 0 0-.1-1l2.1-1.6-1.5-2.6-2.4 1a7 7 0 0 0-1.7-1l-.3-2.6h-3l-.3 2.6a7 7 0 0 0-1.7 1l-2.4-1-1.5 2.6L5.1 11a7 7 0 0 0 0 2l-2.1 1.6 1.5 2.6 2.4-1c.5.4 1.1.8 1.7 1l.3 2.6h3l.3-2.6c.6-.2 1.2-.6 1.7-1l2.4 1 1.5-2.6L18.9 13c.1-.3.1-.7.1-1Z"/></svg></span>
+          <span class="nav-label" data-i18n="nav.settings">Settings</span>
+        </a>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="muted small">offline</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-brand" id="mobileBrand" aria-label="Home">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7v10M17 7v10M4 9h3v6H4zM17 9h3v6h-3zM7 12h10"/></svg>
+        </button>
+        <h1 class="page-title" id="pageTitle">Workouts</h1>
+        <div class="topbar-actions" id="topbarActions"></div>
+      </header>
+
+      <div id="restTimerBanner" class="rest-banner" hidden>
+        <div class="rest-banner-left">
+          <span class="rest-banner-label" id="restBannerLabel">Rest</span>
+          <span class="rest-banner-time" id="restBannerTime">3:00</span>
+        </div>
+        <div class="rest-banner-bar"><div class="rest-banner-bar-fill" id="restBannerFill"></div></div>
+        <div class="rest-banner-actions">
+          <button class="btn btn-ghost btn-sm" id="restMinus15">-15s</button>
+          <button class="btn btn-ghost btn-sm" id="restPlus15">+15s</button>
+          <button class="btn btn-primary btn-sm" id="restSkip" data-i18n="timer.skip">Skip</button>
+        </div>
+      </div>
+
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
